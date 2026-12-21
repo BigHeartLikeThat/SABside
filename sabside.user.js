@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         💛 SABside ✨ The side panel for SABnzbd
-// @version      1.0.0-alpha.1
+// @version      1.1.0-alpha.1
 // @description  ➜ Easy multi-server management, per-server speeds and stats, better storage monitoring 🤓 All wrapped in a beautiful, clean and customizable panel ✨ Designed for those who want to see more and take better control of their Usenet setup 👍
 // @icon         data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyBpZD0iZW1vamkiIHZpZXdCb3g9IjAgMCA3MiA3MiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZyB0cmFuc2Zvcm09Im1hdHJpeCgxLjQ2MDQ3NSwgMCwgMCwgMS40NjA0NzUsIC0xNi41NzcwOTksIC0xNS44NzU4NTIpIj4KICAgIDxwYXRoIGQ9Ik0gNTkuNSAyNSBDIDU5LjUgMTguMDk2IDUzLjkwNCAxMi41IDQ3IDEyLjUgQyA0Mi4yNDcgMTIuNSAzOC4xMTQgMTUuMTU0IDM2IDE5LjA2IEMgMzMuODg2IDE1LjE1NCAyOS43NTMgMTIuNSAyNSAxMi41IEMgMTguMDk2IDEyLjUgMTIuNSAxOC4wOTYgMTIuNSAyNSBDIDEyLjUgMjcuOTcgMTMuNTQgMzAuNjk0IDE1LjI3IDMyLjgzOSBMIDE1LjI2NiAzMi44NDIgTCAzNiA1OC41NCBMIDU2LjczNCAzMi44NDIgTCA1Ni43MyAzMi44MzkgQyA1OC40NiAzMC42OTQgNTkuNSAyNy45NyA1OS41IDI1IFoiIHN0eWxlPSJmaWxsOiByZ2IoMjU1LCAxNzksIDApOyIvPgogICAgPHBhdGggZD0iTSAzNi4wMjMgNTkuMDk0IEwgMjAuOTkzIDEyLjcwNSBMIDI5LjA4NCAxMi4zNzEgTCAzNS45ODkgMTguMDczIEwgNDMuMDk0IDEyLjM1OSBMIDUxLjA1NSAxMi43MDUgTCAzNi4wMjMgNTkuMDk0IFoiIGNsYXNzPSJsb2dvLWFycm93LWlubmVyIiBmaWxsPSIjRkZDQTI4IiBzdHlsZT0ic3Ryb2tlLXdpZHRoOiAxOyB0cmFuc2Zvcm0tYm94OiBmaWxsLWJveDsgdHJhbnNmb3JtLW9yaWdpbjogNTAlIDUwJTsiLz4KICAgIDxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgZD0iTSA1OS41IDI1IEMgNTkuNSAxOC4wOTYgNTMuOTA0IDEyLjUgNDcgMTIuNSBDIDQyLjI0NyAxMi41IDM4LjExNCAxNS4xNTQgMzYgMTkuMDYgQyAzMy44ODYgMTUuMTU0IDI5Ljc1MyAxMi41IDI1IDEyLjUgQyAxOC4wOTYgMTIuNSAxMi41IDE4LjA5NiAxMi41IDI1IEMgMTIuNSAyNy45NyAxMy41NCAzMC42OTQgMTUuMjcgMzIuODM5IEwgMTUuMjY2IDMyLjg0MiBMIDM2IDU4LjU0IEwgNTYuNzM0IDMyLjg0MiBMIDU2LjczIDMyLjgzOSBDIDU4LjQ2IDMwLjY5NCA1OS41IDI3Ljk3IDU5LjUgMjUgWiIgc3R5bGU9InN0cm9rZTogcmdiKDAsIDAsIDApOyBzdHJva2Utd2lkdGg6IDJweDsiLz4KICA8L2c+Cjwvc3ZnPg==
 // @author       BigHeartLikeThat
@@ -49,6 +49,7 @@
     // #region CONFIG
     // ═════════════════════════════════════════════════════════════════
     const CONFIG = {
+        SABSIDE_VERSION: "1.1.0-alpha.1",
         MIN_FLOAT_WIDTH: 200,
         MIN_FLOAT_HEIGHT: 250,
         API: {
@@ -70,20 +71,24 @@
     // #region MODALS
     // ═════════════════════════════════════════════════════════════════
     const MODALS = {
-        autoGroup: "Automatically groups servers is based on server display names: any start of server name wich is identical to other one until break character is encountered. The break point characters are - ( [.&#10;If a server has the highest priority, its entire group will appear at the top of the list of enabled servers, but the individual priority of each server will always take precedence for downloads.",
-        showServerStats: "Enable rich tooltips that displays server statistics when the cursor hovers over their name.&#10;When enabled, additional poll is made to SABnzbd's API to fetch theses data, calculated and displayed by SABside as:&#10;∞ (all time) » (total data) ✓ (articles success rate) %&#10;Y(ear) » (total data in this period) ✓ // %&#10;M(onth) » // ✓ // %&#10;W(eek) » // ✓ // %&#10;D(ay) » // ✓ // %",
+        apiKey: "This key allows SABside to communicate with SABnzbd.&#10;It can be found in SABnzbd > Settings > Security > API key.&#10;If you ever decide to regenerate it in SABnzbd, be sure to update it in SABside as well.",
+        autoGroup: "Automatically groups servers is based on server display names: any start of server name which is identical to other one until break character is encountered. The break point characters are - ( [.&#10;If a server has the highest priority, its entire group will appear at the top of the list of enabled servers, but the individual priority of each server will always take precedence for downloads.",
+        showServerStats: "Enable rich tooltips that displays server quota and statistics when the cursor hovers over their name.&#10;When enabled, additional poll is made to SABnzbd API to fetch theses data, calculated and displayed by SABside as:&#10;&#10;⚪ Quota (total)&#10;🟢 Data remaining&#10;🔴 Data used&#10;- - - - - - - - - - - - - - - - - - - - -&#10;∞ (all time) » (total data) ✓ (articles success rate) %&#10;Y(ear) » (total data in this period) ✓ // %&#10;M(onth) » // ✓ // %&#10;W(eek) » // ✓ // %&#10;D(ay) » // ✓ // %",
+        showServerQuota: "Display the server quota directly on each server card when a quota is configured. Values are shown in SI units, like in the tooltips.\nIt does not affect the tooltip display (controlled by the option above).",
+        invertServerQuota: "Choose how the quota is displayed on server cards (does not affect the tooltip display):\n- ☐ Shows used quota (GB/TB in SI, with %) only.\n- ☑ Shows remaining quota instead.",
         pollingInterval: "Refresh interval for server storage and speed data, in ms.&#10;Defines the frequency of API polling/fetching with SABnzbd and the calculation for displaying data in SABside.&#10;⚠️ A value lower than the recommended one can place a heavy load on both SABside and SABnzbd.&#10;- Default value (recommended): 1000 (ms)&#10;- Minimum value: 500 (ms)",
-        statsPollingInterval: "Refresh interval for server stats only, in seconds.&#10;Defines the frequency of API polling/fetching with SABnzbd and the calculation for displaying data in SABside.&#10;Requirement: Load and display server stats must be enabled.&#10;⚠️ A value lower than the recommended one can place a heavy load on both SABside and SABnzbd.&#10;- Default value (recommended): 30 (s)&#10;- Minimum value: 1 (s)",
+        statsPollingInterval: "Refresh interval for server stats only, in seconds.&#10;Defines the frequency of API polling/fetching with SABnzbd and the calculation for displaying data in SABside.&#10;Requirement: Load and display server quota/stats must be enabled.&#10;⚠️ A value lower than the recommended one can place a heavy load on both SABside and SABnzbd.&#10;- Default value (recommended): 30 (s)&#10;- Minimum value: 1 (s)",
         storageAlert: "Percentage of free space available before alert, in percent.&#10;Defined the threshold below which the warning icon appears to the right of storage bar.&#10;- Default value (recommended): 15 (%)&#10;- Minimum value: 5 (%)",
         ignoreThreshold: "Speed to ignore below this value, in K(B) or M(B).&#10;Defined the threshold below which any server still/become muted (grayed out), considered as inactive.&#10;- Default value (recommended): 1M&#10;- Minimum value: 0 (disabled / no threshold)&#10;Example of another proper value: 700K",
-        peakFreeze: "Peak cursor freeze duration, in ms.&#10;Defines the duration wich the cursor prestists to last peak value measured and displayed on the server speed bar: the cursor do not go back to the left when speed value decrease. In each refresh, the cursor still always reevaluate and displayed to the higher value when speed value increase, without take care this parameter.&#10;- Default value: 3000 (ms)&#10;- No freeze/persistence (disabled): 0&#10;- Indefinite duration (experimental): -1",
+        peakFreeze: "Peak cursor freeze duration, in ms.&#10;Defines the duration which the cursor kept to last peak value measured and displayed on the server speed bar: the cursor do not go back to the left when speed value decrease. In each refresh, the cursor still always reevaluate and displayed to the higher value when speed value increase, without take care this parameter.&#10;- Default value: 3000 (ms)&#10;- No freeze/persistence (disabled): 0&#10;- Indefinite duration (experimental): -1",
         speedBarColor: "Background color to stylish the servers speed bars.&#10;A single/unique color (name, hex, rgb, rgba) or a linear-gradient can be set (with property name 'background:' accepted too) in valid standard CSS format.&#10;Examples of allowed formats:&#10;- red&#10;- #0288d1&#10;- rgb(95, 160, 27);&#10;- linear-gradient(90deg, rgba(115, 115, 115, 0.5) 3%, rgba(54, 163, 56, 1) 7%, rgba(0, 242, 255, 1) 55%, rgb(224, 0, 123) 100%)&#10;- background: linear-gradient(90deg, rgba(115, 115, 115, 0.5) 3%, rgba(0, 242, 255, 1) 100%)",
         hsCharacter: "Character (unicode/emoji accepted) to display when the conditions of threshold and delay listed opposite are satisfied. The field can be empty.",
         hsThreshold: "Minimum speed value to trigger the marker, in K(B) or M(B). Also dependent on the delay.&#10;- Default value: 50M&#10;- Minimum value: 0 (marker always displayed)",
         hsDelay: "Minimum delay to trigger the marker, in ms. Also dependent on the speed threshold.&#10;- Default value: 5000 (ms)&#10;- Minimum value: 0 (no delay / instant)",
         lsCharacter: "Character (unicode/emoji accepted) to display when the conditions of threshold and delay listed opposite are satisfied. The field can be empty.",
         lsThreshold: "Maximum speed value to trigger the marker, in K(B) or M(B). Also dependent on the delay.&#10;- Default value: 5M&#10;- Minimum value: 0 (disabled)",
-        lsDelay: "Minimum delay to trigger the marker, in ms. Also dependent on the speed threshold.&#10;- Default value: 5000 (ms)&#10;- Minimum value: 0 (no delay / instant)"
+        lsDelay: "Minimum delay to trigger the marker, in ms. Also dependent on the speed threshold.&#10;- Default value: 5000 (ms)&#10;- Minimum value: 0 (no delay / instant)",
+        excludedServers: "Servers whose name contains any of the listed strings will be completely hidden from SABside (both enabled and disabled lists).&#10;- Multiple values allowed, separated by commas.&#10;- Case-insensitive.&#10;- Emojis are supported.&#10;- Leave empty to disable exclusion.&#10;&#10;Typical example of use: you want exclude your servers not used anymore and retained for stats archival purposes.&#10;Prefix applied: 🗃️"
     };
 
     //#endregion MODALS
@@ -122,6 +127,7 @@
         serverConfigMap: {},
         bandwidthMax: 100,
         pauseForced: "0",
+        apiKey: Storage.get('apiKey', ''),
         statsPollingInterval: Storage.get('statsPollingInterval', 30),
         panelFloating: Storage.get('panelFloatingState', { x: null, y: null, w: 250, h: 600 }),
         pollingInterval: Storage.get('pollingInterval', 1000),
@@ -138,8 +144,11 @@
         sectionStorageCollapsed: Storage.get('sectionStorageCollapsed', false),
         autoGroupServers: Storage.get('autoGroupServers', true),
         showServerStats: Storage.get('showServerStats', false),
+        showServerQuotaInCards: Storage.get('showServerQuotaInCards', true),
+        invertServerQuotaDisplay: Storage.get('invertServerQuotaDisplay', false),
         storageAlertThreshold: Storage.get('storageAlertThreshold', 15),
         speedBarColor: Storage.get('speedBarColor', 'linear-gradient(90deg,rgba(0, 0, 0, 0) 0%, rgba(75, 138, 39, 1) 25%, rgba(87, 144, 39, 1) 65%, rgba(174, 186, 35, 1) 100%);'),
+        excludedServerNames: Storage.get('excludedServerNames', ''),
         panelDragOffsetX: 0,
         panelDragOffsetY: 0,
         panelResizeStartX: 0,
@@ -226,6 +235,29 @@
             return val.toFixed(i >= 4 ? 2 : 1) + ' ' + units[i];
         },
 
+        formatBytesSI(bytes) {
+            if (!bytes || bytes <= 0) return '0 B';
+            const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
+            let i = 0, val = bytes;
+            while (val >= 1000 && i < units.length - 1) { val /= 1000; i++; }
+            return val.toFixed(i >= 4 ? 2 : 1) + ' ' + units[i];
+        },
+
+        parseQuotaToBytes(quotaStr) {
+            if (!quotaStr) return 0;
+            const s = String(quotaStr).trim();
+            if (!s || s === '0') return 0;
+            const num = parseFloat(s);
+            if (isNaN(num) || num <= 0) return 0;
+            // SI (base 1000) → "6000G" devient 6 000 000 000 000 octets, affiché "6.00 TB"
+            if (/P/i.test(s)) return num * 1e15;
+            if (/T/i.test(s)) return num * 1e12;
+            if (/G/i.test(s)) return num * 1e9;
+            if (/M/i.test(s)) return num * 1e6;
+            if (/K/i.test(s)) return num * 1e3;
+            return num; // déjà en octets
+        },
+
         parseDateKey(dateStr) {
             const [y, m, d] = dateStr.split('-').map(Number);
             return new Date(y, m - 1, d);
@@ -252,7 +284,7 @@
             if (!name) return { group: 'Unknown', sub: null, isGrouped: false };
             const patterns = [
                 { regex: /^(.+?)\s+\(([^)]+)\)$/, sep: ' (' },
-                { regex: /^(.+?)\s+\[([^\]]+)\]$/, sep: ' [' },
+                { regex: /^(.+?)\s+\[([^\]]+)]$/, sep: ' [' },
                 { regex: /^(.+?)\s+-\s+(.+)$/, sep: ' - ' }
             ];
             for (const p of patterns) {
@@ -346,6 +378,18 @@
                     Render.renderDisabledServers();
                 }
             }, 1300);
+        },
+
+        isServerExcluded(serverName) {
+            if (!state.excludedServerNames) return false;
+            const name = String(serverName || '').toLowerCase();
+            const patterns = String(state.excludedServerNames)
+                .split(',')
+                .map(p => p.trim())
+                .filter(p => p)
+                .map(p => p.toLowerCase());
+            if (!patterns.length) return false;
+            return patterns.some(p => name.includes(p));
         }
     };
 
@@ -440,7 +484,7 @@
         },
 
         async tickStats() {
-            if (state.panelHidden || !state.showServerStats) return;
+            if(state.panelHidden || (!state.showServerStats && !state.showServerQuotaInCards)) return;
             try {
                 await Actions.fetchStatsOnly();
                 Scheduler.resetDelay('stats');
@@ -452,7 +496,7 @@
         },
 
         scheduleStats() {
-            if (state.panelHidden || !state.showServerStats) return;
+            if(state.panelHidden || (!state.showServerStats && !state.showServerQuotaInCards)) return;
             const intervalMs = (state.statsPollingInterval || 30) * 1000;
             const delay = Math.max(intervalMs, Scheduler.getDelay('stats'));
             Scheduler.set('stats', () => this.tickStats(), delay);
@@ -475,7 +519,7 @@
 
         restartStats() {
             this.stopStats();
-            if (state.showServerStats) this.startStats();
+            if(state.showServerStats || state.showServerQuotaInCards) this.startStats();
         }
     };
     //#endregion POLLING
@@ -497,11 +541,13 @@
         },
 
         async getApiKey() {
+            if (state.apiKey && /^[a-f0-9]+$/i.test(state.apiKey)) {
+                return state.apiKey;
+            }
             const detected = Network.detectApiKeyFromPage();
             if (detected && /^[a-f0-9]+$/i.test(detected)) {
                 return detected;
             }
-            console.warn('[SAB Monitor] API key not found automatically.');
             return null;
         },
 
@@ -596,7 +642,9 @@
                             port: s.port || '',
                             enable: parseInt(s.enable, 10),
                             connections: parseInt(s.connections, 10) || 0,
-                            priority: s.priority !== undefined ? parseInt(s.priority, 10) : '?'
+                            priority: s.priority !== undefined ? parseInt(s.priority, 10) : '?',
+                            quota: s.quota || '',
+                            usageAtStart: parseInt(s.usage_at_start, 10) || 0
                         };
                     });
                 }
@@ -672,8 +720,26 @@
   right: 0;
   z-index: 20;
 }
-.sabside-footer-left, .sabside-footer-right { display: flex; align-items: center; gap: 5px; }
+.sabside-footer-left, .sabside-footer-center, .sabside-footer-right { display: flex; align-items: center; gap: 5px; }
 
+.sabside-footer-center:hover .sabside-version { opacity: 1; }
+.sabside-footer-center:hover .sabside-version > a { color: #f0ad4e; }
+.sabside-footer-center:hover::before,
+.sabside-footer-center:hover::after {
+    content: '💛';
+    animation: pulse-custom 1.2s ease-in-out infinite;
+}
+.heart-pulse-animation { display: inline-block; animation: pulse-custom 1.2s ease-in-out infinite; }
+@keyframes pulse-custom {
+  0% { transform: scale(1); }
+  14% { transform: scale(1.080); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.2); }
+  70% { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+
+.sabside-version { font-size: 10px; opacity: .5; }
 .sabside-title { font-weight: 600; font-size: 13px; }
 .sabside-controls { display: flex; align-items: center; gap: 8px; }
 
@@ -783,6 +849,24 @@
 .sabside-server-name:hover { text-decoration: underline; }
 .sabside-server-name--disabled, .sabside-name-null, .sabside-conn-null { color: #a1a1a1 !important; }
 
+/* ── Server Quota ── */
+.sabside-server-quota {
+    padding-left: 24px;
+    color: #9e9e9e;
+}
+.sabside-server-quota .quota-values {
+    font-size: 10px;
+    letter-spacing: .2px;
+    padding-top: 2px;
+}
+.sabside-server-quota .quota-values::before {
+    content: '▶';
+    font-size: 7px;
+    position: relative;
+    top: -2px;
+    padding: 0 5px;
+}
+
 /* ── Priority ── */
 .sabside-server-priority {
   display: inline-flex;
@@ -816,16 +900,40 @@
 .sabside-priority-input::-webkit-outer-spin-button,
 .sabside-priority-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
-/* ── Connections & Bullet ── */
+/* ── Connections, Bullets, Markers ── */
 .sabside-server-connections {
   font-family: "SF Mono", Monaco, "Cascadia Code", monospace;
   font-size: 11px;
   color: #888;
   min-width: 46px;
   text-align: right;
+  letter-spacing: .2px;
 }
 .sabside-server-connections--disabled { font-size: 11px; color: #a1a1a1; }
-.sabside-server-bullet { font-size: 10px; flex-shrink: 0; padding: 0 1px 2px 2px; }
+.sabside-server-bullet {
+  background: rgb(161, 161, 161);
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  margin: 0 0 0 3px;
+}
+.sabside-server-bullet:not(.sabside-name-null) {
+  background: rgb(95, 160, 27);
+  box-shadow: 0 0 0 0 rgba(95, 160, 27, 0.7);
+  animation: pulse 1.8s ease-out infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(95, 160, 27, 0.7); }
+  40% { box-shadow: 0 0 0 5px rgba(95, 160, 27, 0); }
+  70% { box-shadow: 0 0 0 0 rgba(95, 160, 27, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(95, 160, 27, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+
+.sabside-server-marker {
+  display: inline-block;
+  transform-origin: center;
+}
 
 /* ── Speed ── */
 .sabside-server-speed {
@@ -865,19 +973,6 @@
 @keyframes sabside-chevron-breathe {
   0%, 100% { opacity: 0.25; }
   50% { opacity: 0.85; }
-}
-
-/* ── Server Marker & Status ── */
-.sabside-server-marker,
-.sabside-server-bullet:not(.sabside-name-null) {
-  display: inline-block;
-  animation: sabside-breathe 1.7s ease-in-out infinite;
-  transform-origin: center;
-  filter: drop-shadow(0 0 2px rgba(255,255,255,0.15));
-}
-@keyframes sabside-breathe {
-  0%, 100% { opacity: 0.7; transform: scale(0.92); }
-  50% { opacity: 1; transform: scale(1.08); }
 }
 
 /* ── Speed Bar ── */
@@ -1033,7 +1128,7 @@
   color: #c0c0c0;
 }
 .sabside-settings-cell.checkbox-cell input { margin: 0; flex-shrink: 0; }
-.sabside-settings-cell label { color: #999; line-height: 1.3; cursor: help; position: relative; }
+.sabside-settings-cell label { opacity: .8; line-height: 1.3; cursor: help; position: relative; }
 
 .sabside-settings-cell > input:not([type="checkbox"]),
 .sabside-settings-cell > textarea,
@@ -1048,11 +1143,12 @@
 }
 .sabside-settings-cell > input:not([type="checkbox"]) { width: 65px; min-width: 50px; max-width: 100%; }
 .sabside-settings-cell > select { width: 70px; min-width: 60px; max-width: 100%; }
-.sabside-settings-cell > textarea { width: 100%; height: 80px; resize: vertical; max-width: 350px; }
+.sabside-settings-cell > textarea { width: 100%; height: 80px; resize: vertical; max-width: 250px; }
 
 .sabside-settings-group-label {
   grid-column: 1 / -1;
-  font-weight: 600;
+  font-weight: 700;
+  text-transform: uppercase;
   position: relative;
   display: inline-block;
   margin-top: 5px;
@@ -1066,11 +1162,17 @@
   width: 60%;
 }
 
+#sabside-settings-api-key {
+    width: 100%;
+    max-width: 250px;
+    margin-bottom: 5px;
+}
+
 .sabside-settings-actions {
   display: flex;
   gap: 8px;
   margin-top: 16px;
-  max-width: 350px;
+  max-width: 250px;
 }
 .sabside-settings-actions button {
   flex: 1;
@@ -1091,7 +1193,7 @@
   height: 6px;
   margin-top: 6px;
   transition: background 0.3s ease;
-  max-width: 350px;
+  max-width: 250px;
 }
 
 /* ── States ── */
@@ -1099,8 +1201,9 @@
 .sabside-state-wait { color: #888; }
 .sabside-state-active { color: #5fa01b; }
 .sabside-state-refresh { color: #888; transition: color 0.15s ease; }
-@keyframes sabside-refresh-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+#sabside-footer-side-state.sabside-refresh-pulse { color: #5fa01b; }
 .sabside-refresh-pulse { animation: sabside-refresh-spin 0.4s ease-in-out; }
+@keyframes sabside-refresh-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
 /* ── Resize Handles (base + directions) ── */
 .sabside-resize-handle {
@@ -1326,6 +1429,10 @@
             <span class="hint--bottom-left hint--fit sabside-settings-close" id="sabside-btn-close" aria-label="Cancel" role="tooltip">✕</span>
         </div>
             <div class="sabside-settings-grid">
+                <div class="sabside-settings-cell full-width">
+                    <label for="sabside-settings-api-key" class="sabside-label-help" title="Click to learn about this" data-help="{{HELP_API_KEY}}">SABnzbd API key</label>
+                    <input type="text" id="sabside-settings-api-key" value="{{API_KEY}}" placeholder="Needed">
+                </div>
                 <div class="sabside-settings-cell checkbox-cell full-width">
                     <label>
                         <input type="checkbox" id="sabside-settings-auto-group" {{CHECKED_AUTO_GROUP}}>
@@ -1335,10 +1442,22 @@
                 <div class="sabside-settings-cell checkbox-cell full-width">
                     <label>
                         <input type="checkbox" id="sabside-settings-show-server-stats" {{CHECKED_SERVER_STATS}}>
-                        <span class="sabside-label-help" title="Click to learn about this" data-help="{{HELP_SHOW_SERVER_STATS}}">Load and display server stats</span>
+                        <span class="sabside-label-help" title="Click to learn about this" data-help="{{HELP_SHOW_SERVER_STATS}}">Load and display server quota/stats</span>
                     </label>
                 </div>
-                <div class="sabside-settings-group-label">Poll / Fetch interval</div>
+                <div class="sabside-settings-cell checkbox-cell full-width">
+                    <label>
+                        <input type="checkbox" id="sabside-settings-show-server-quota" {{CHECKED_SERVER_QUOTA}}>
+                        <span class="sabside-label-help" title="Click to learn about this" data-help="{{HELP_SHOW_SERVER_QUOTA}}">Display server quota also on cards</span>
+                    </label>
+                </div>
+                <div class="sabside-settings-cell checkbox-cell full-width">
+                    <label>
+                        <input type="checkbox" id="sabside-settings-invert-quota" {{CHECKED_INVERT_QUOTA}}>
+                        <span class="sabside-label-help" title="Click to learn about this" data-help="{{HELP_INVERT_QUOTA}}">Show remaining quota instead of used</span>
+                    </label>
+                </div>
+                <div class="sabside-settings-group-label">Poll / Fetch intervals</div>
                 <div class="sabside-settings-cell">
                     <label for="sabside-settings-delay" class="sabside-label-help" title="Click to learn about this" data-help="{{HELP_POLLING}}">Storage & Speeds</label>
                     <input type="number" id="sabside-settings-delay" min="500" max="30000" step="100" value="{{POLLING_INTERVAL}}">
@@ -1363,13 +1482,13 @@
                 </div>
                 <div class="sabside-settings-cell full-width">
                     <label for="sabside-settings-speed-bar-color" class="sabside-label-help" title="Click to learn about this" data-help="{{HELP_SPEED_BAR_COLOR}}">Speed bar color</label>
-                    <textarea id="sabside-settings-speed-bar-color" rows="2">linear-gradient(90deg,rgba(0, 0, 0, 0) 0%, rgba(75, 138, 39, 1) 25%, rgba(87, 144, 39, 1) 65%, rgba(174, 186, 35, 1) 100%)</textarea>
+                    <textarea id="sabside-settings-speed-bar-color" rows="2" placeholder="linear-gradient(90deg,rgba(0, 0, 0, 0) 0%, rgba(75, 138, 39, 1) 25%, rgba(87, 144, 39, 1) 65%, rgba(174, 186, 35, 1) 100%)"></textarea>
                     <div id="sabside-speed-bar-color-preview"></div>
                 </div>
                 <div class="sabside-settings-group-label">High speed marker</div>
                 <div class="sabside-settings-cell">
                     <label for="sabside-settings-hs-character" class="sabside-label-help" title="Click to learn about this" data-help="{{HELP_HS_CHARACTER}}">Marker</label>
-                    <input type="text" id="sabside-settings-hs-character" value="{{HIGH_SPEED_MARKER_CHARACTER}}" maxlength="10">
+                    <input type="text" id="sabside-settings-hs-character" value="{{HIGH_SPEED_MARKER_CHARACTER}}" maxlength="10" placeholder="Optional">
                 </div>
                 <div class="sabside-settings-cell">
                     <label for="sabside-settings-hs-threshold" class="sabside-label-help" title="Click to learn about this" data-help="{{HELP_HS_THRESHOLD}}">Min. speed</label>
@@ -1382,7 +1501,7 @@
                 <div class="sabside-settings-group-label">Low speed marker</div>
                 <div class="sabside-settings-cell">
                     <label for="sabside-settings-ls-character" class="sabside-label-help" title="Click to learn about this" data-help="{{HELP_LS_CHARACTER}}">Marker</label>
-                    <input type="text" id="sabside-settings-ls-character" value="{{LOW_SPEED_MARKER_CHARACTER}}" maxlength="10">
+                    <input type="text" id="sabside-settings-ls-character" value="{{LOW_SPEED_MARKER_CHARACTER}}" maxlength="10" placeholder="Optional">
                 </div>
                 <div class="sabside-settings-cell">
                     <label for="sabside-settings-ls-threshold" class="sabside-label-help" title="Click to learn about this" data-help="{{HELP_LS_THRESHOLD}}">Max. speed</label>
@@ -1391,6 +1510,11 @@
                 <div class="sabside-settings-cell">
                     <label for="sabside-settings-ls-delay" class="sabside-label-help" title="Click to learn about this" data-help="{{HELP_LS_DELAY}}">Delay</label>
                     <input type="number" id="sabside-settings-ls-delay" min="-1" step="1" value="{{LOW_SPEED_MARKER_DELAY}}">
+                </div>
+                <div class="sabside-settings-group-label">Excluded servers</div>
+                <div class="sabside-settings-cell full-width">
+                    <label for="sabside-settings-excluded-servers" class="sabside-label-help" title="Click to learn about this" data-help="{{HELP_EXCLUDED_SERVERS}}">Name contains</label>
+                    <input type="text" id="sabside-settings-excluded-servers" value="{{EXCLUDED_SERVER_NAMES}}" placeholder="Optional">
                 </div>
             </div>
         <div class="sabside-settings-actions">
@@ -1406,6 +1530,11 @@
             »
             <span class="hint--top-right hint--fit sabside-footer-tooltip" id="sabside-footer-sab-state-wrapper" aria-label="" role="tooltip">
                 <span id="sabside-footer-sab-state" class="sabside-footer-icon-state"></span>
+            </span>
+        </div>
+        <div class="sabside-footer-center">
+            <span class="hint--top hint--fit sabside-footer-tooltip" aria-label="More about SABside (GitHub)" role="tooltip">
+                <span class="sabside-version"><a href="https://github.com/BigHeartLikeThat/SABside">{{SABSIDE_VERSION}}</a></span>
             </span>
         </div>
         <div class="sabside-footer-right">
@@ -1437,10 +1566,15 @@
         injectValues(html) {
             const esc = Helpers.escapeHtml;
             const values = {
+                'API_KEY': esc(state.apiKey),
                 'POLLING_INTERVAL': esc(state.pollingInterval),
                 'STATS_POLLING_INTERVAL': esc(state.statsPollingInterval),
                 'CHECKED_AUTO_GROUP': state.autoGroupServers ? 'checked' : '',
                 'CHECKED_SERVER_STATS': state.showServerStats ? 'checked' : '',
+                'CHECKED_SERVER_QUOTA': state.showServerQuotaInCards ? 'checked' : '',
+                'CHECKED_INVERT_QUOTA': state.invertServerQuotaDisplay ? 'checked' : '',
+                'HELP_SHOW_SERVER_QUOTA': MODALS.showServerQuota,
+                'HELP_INVERT_QUOTA': MODALS.invertServerQuota,
                 'STORAGE_ALERT_THRESHOLD': esc(state.storageAlertThreshold),
                 'IGNORE_THRESHOLD': esc(Helpers.formatIgnoreThreshold(state.ignoreThreshold)),
                 'PEAK_CURSOR_FREEZE': esc(state.peakCursorFreeze),
@@ -1450,6 +1584,9 @@
                 'LOW_SPEED_MARKER_CHARACTER': esc(state.lowSpeedMarkerCharacter),
                 'LOW_SPEED_MARKER_THRESHOLD': esc(state.lowSpeedMarkerThreshold + 'M'),
                 'LOW_SPEED_MARKER_DELAY': esc(state.lowSpeedMarkerDelay),
+                'EXCLUDED_SERVER_NAMES': esc(state.excludedServerNames),
+                'HELP_EXCLUDED_SERVERS': MODALS.excludedServers,
+                'HELP_API_KEY': MODALS.apiKey,
                 'HELP_AUTO_GROUP': MODALS.autoGroup,
                 'HELP_POLLING': MODALS.pollingInterval,
                 'HELP_STATS_POLLING': MODALS.statsPollingInterval,
@@ -1464,8 +1601,9 @@
                 'HELP_LS_THRESHOLD': MODALS.lsThreshold,
                 'HELP_LS_DELAY': MODALS.lsDelay,
                 'HELP_SHOW_SERVER_STATS': MODALS.showServerStats,
+                'SABSIDE_VERSION': CONFIG.SABSIDE_VERSION
             };
-            return html.replace(/\{\{(\w+)\}\}/g, (match, key) => {
+            return html.replace(/{{(\w+)}}/g, (match, key) => {
                 return values[key] !== undefined ? values[key] : match;
             });
         }
@@ -1536,7 +1674,18 @@
             let bulletColor;
             if (hasError) bulletColor = '#c62828';
             else if (!isActive || speedM < state.ignoreThreshold) bulletColor = '#bbb';
-            else bulletColor = '#2e7d32';
+            else bulletColor = '#5fa01b';
+
+            let quotaDisplayText = null;
+            if(state.showServerQuotaInCards){
+                const quota = Render.getServerQuotaData(name);
+                if(quota){
+                    quotaDisplayText = state.invertServerQuotaDisplay
+                        ? `${quota.formattedRemaining} ✦ ${quota.remainingPct} %`
+                        : `${quota.formattedUsed} ✦ ${quota.usedPct} %`;
+                    // quota.formattedTotal
+                }
+            }
 
             return {
                 name, displayName, speed, speedM, isActive, hasError, isNull,
@@ -1545,6 +1694,7 @@
                 totalConn, activeConn, realActiveConn,
                 priority, isEditablePriority,
                 bulletColor,
+                quotaDisplayText,
                 isFlashed: !!state.flashedServers[name],
                 isGrouped: !!srv._subName,
                 highSpeedMarker: showHsMarker ? state.highSpeedMarkerCharacter : '',
@@ -1923,6 +2073,10 @@
                     ? html`<span class="sabside-server-marker">${p.highSpeedMarker}${p.showHsMarker && p.showLsMarker ? ' ' : ''}${p.lowSpeedMarker}</span>`
                     : raw('');
 
+                const quotaHtml = p.quotaDisplayText
+                    ? html`<span class="hint--bottom hint--medium" aria-label="Server quota" role="tooltip"><span class="quota-values">${p.quotaDisplayText}</span></span>`
+                    : raw('');
+
                 const wrapper = document.createElement('div');
                 wrapper.innerHTML = html`
                     <div class="${containerClass} ${flashClass}" data-server-name="${p.name}">
@@ -1934,8 +2088,11 @@
                             <div class="sabside-server-meta-right">
                                 ${raw(emojiPrefix)}
                                 <span class="hint--top-left hint--medium sabside-server-connections ${connNullClass}" aria-label="${raw('Connections&#10;(active/allowed)')}" role="tooltip">${p.activeConn}/${p.totalConn}</span>
-                                <span class="hint--top-left hint--small sabside-server-bullet ${nameNullClass}" style="color:${p.bulletColor};" aria-label="Server state" role="tooltip">●</span>
+                                <span class="hint--top-left hint--medium sabside-server-bullet ${nameNullClass}" aria-label="Server state" role="tooltip"></span>
                             </div>
+                        </div>
+                        <div class="sabside-server-quota">
+                            ${raw(quotaHtml)}
                         </div>
                         <div class="sabside-speed-bar-row">
                             <div class="sabside-speed-bar-wrapper">
@@ -1960,7 +2117,8 @@
                         prev.bulletColor === p.bulletColor && prev.isNull === p.isNull &&
                         prev.showPeak === p.showPeak && prev.showHsMarker === p.showHsMarker &&
                         prev.showLsMarker === p.showLsMarker && prev.priority === p.priority &&
-                        prev.nameTooltipAttr === p.nameTooltipAttr) {
+                        prev.nameTooltipAttr === p.nameTooltipAttr &&
+                        prev.quotaDisplayText===p.quotaDisplayText) {
                         return;
                     }
                 }
@@ -1969,7 +2127,8 @@
                     maskPct: p.maskPct, peakPct: p.peakPct, isFlashed: p.isFlashed,
                     bulletColor: p.bulletColor, isNull: p.isNull, showPeak: p.showPeak,
                     showHsMarker: p.showHsMarker, showLsMarker: p.showLsMarker,
-                    priority: p.priority, nameTooltipAttr: p.nameTooltipAttr
+                    priority: p.priority, nameTooltipAttr: p.nameTooltipAttr,
+                    quotaDisplayText:p.quotaDisplayText
                 });
 
                 const containerClass = isGrouped ? 'sabside-server-grouped' : 'sabside-server-item';
@@ -1998,7 +2157,6 @@
 
                 const bulletEl = node.querySelector('.sabside-server-bullet');
                 if (bulletEl) {
-                    bulletEl.style.color = p.bulletColor;
                     bulletEl.className = `hint--top-left hint--small sabside-server-bullet ${p.isNull ? 'sabside-name-null' : ''}`;
                 }
 
@@ -2125,6 +2283,24 @@
                 if (connEl) {
                     connEl.textContent = p.totalConn;
                 }
+
+                const quotaDiv = node.querySelector('.sabside-server-quota');
+                if(quotaDiv){
+                    const quotaSpan = quotaDiv.querySelector('.quota-values');
+                    if(p.quotaDisplayText){
+                        if(quotaSpan){
+                            quotaSpan.textContent = p.quotaDisplayText;
+                        }
+                        quotaDiv.style.display = '';
+                    }else{
+                        if(quotaSpan){
+                            quotaSpan.textContent = '';
+                        }
+                        quotaDiv.style.display = 'none';
+                    }
+                } else if (quotaDiv){
+                    quotaDiv.remove();
+                }
             }
         }),
 
@@ -2193,6 +2369,19 @@
     // #region RENDER
     // ═════════════════════════════════════════════════════════════════
     const Render = {
+        findServerConfig(serverName) {
+            if (state.serverConfigMap[serverName]) return state.serverConfigMap[serverName];
+            const lowerName = String(serverName || '').toLowerCase();
+            for (const [key, cfg] of Object.entries(state.serverConfigMap)) {
+                if (key.toLowerCase() === lowerName) return cfg;
+            }
+            for (const [key, cfg] of Object.entries(state.serverConfigMap)) {
+                const lowerKey = key.toLowerCase();
+                if (lowerKey.includes(lowerName) || lowerName.includes(lowerKey)) return cfg;
+            }
+            return null;
+        },
+
         findServerStats(serverName) {
             if (!state.serverStatsData || !state.serverStatsData.servers) return null;
             const statsKeys = Object.keys(state.serverStatsData.servers);
@@ -2238,16 +2427,74 @@
             return null;
         },
 
+        getServerQuotaData(serverName){
+            const server = Render.findServerStats(serverName);
+            const cfg = Render.findServerConfig(serverName);
+            if(!cfg || !cfg.quota){
+                return null;
+            }
+            const quotaBytes = Helpers.parseQuotaToBytes(cfg.quota);
+            if(quotaBytes <= 0){
+                return null;
+            }
+            const consumed = server ? (server.total || 0) : 0;
+            const usageAtStart = cfg.usageAtStart || 0;
+            const quotaUsed = usageAtStart + consumed;
+            const quotaRemaining = Math.max(0, quotaBytes - quotaUsed);
+            const usedPct = Math.min(100, (quotaUsed / quotaBytes) * 100);
+            const remainingPct = Math.max(0, 100 - usedPct);
+            return {
+                quotaTotal: quotaBytes,
+                quotaUsed,
+                quotaRemaining,
+                usedPct: Math.round(usedPct),
+                remainingPct: Math.round(remainingPct),
+                formattedTotal: Helpers.formatBytesSI(quotaBytes),
+                formattedUsed: Helpers.formatBytesSI(quotaUsed),
+                formattedRemaining: Helpers.formatBytesSI(quotaRemaining)
+            };
+        },
+
         getServerStatsTooltip(serverName) {
             const server = Render.findServerStats(serverName);
-            if (!server) return 'No stats available for: ' + Helpers.escapeHtml(serverName);
+
+            const quotaLines = [];
+            const cfg = Render.findServerConfig(serverName);
+            if (cfg && cfg.quota) {
+                const quotaBytes = Helpers.parseQuotaToBytes(cfg.quota);
+                if (quotaBytes > 0) {
+                    const consumed = server ? (server.total || 0) : 0;
+                    const usageAtStart = cfg.usageAtStart || 0;
+                    const quotaUsed = usageAtStart + consumed;
+                    const quotaRemaining = Math.max(0, quotaBytes - quotaUsed);
+                    const usedPct = Math.min(100, (quotaUsed / quotaBytes) * 100);
+                    const remainingPct = Math.max(0, 100 - usedPct);
+
+                    quotaLines.push(
+                        '⚪ ' + Helpers.formatBytesSI(quotaBytes) + ' (quota)'
+                    );
+                    quotaLines.push(
+                        '🟢 ' + Helpers.formatBytesSI(quotaRemaining) +
+                        ' (' + Math.round(remainingPct) + ' %)'
+                    );
+                    quotaLines.push(
+                        '🔴 ' + Helpers.formatBytesSI(quotaUsed) +
+                        ' (' + Math.round(usedPct) + ' %)'
+                    );
+                }
+            }
+
+            if (!server) {
+                if (quotaLines.length) return quotaLines.join('\n');
+                return 'No stats available for: ' + Helpers.escapeHtml(serverName);
+            }
 
             const global = state.serverStatsData;
             const tried = server.articles_tried || {};
-            const success = server.articles_success || {};
+            const failed = server.articles_failed || {};
 
             const totalTried = Object.values(tried).reduce((a, b) => a + (parseInt(b, 10) || 0), 0);
-            const totalSuccess = Object.values(success).reduce((a, b) => a + (parseInt(b, 10) || 0), 0);
+            const totalFailed = Object.values(failed).reduce((a, b) => a + (parseInt(b, 10) || 0), 0);
 
             let serverYearBytes = server.year;
             if (serverYearBytes === undefined && server.daily) {
@@ -2281,19 +2528,19 @@
             }
             if (globalYearBytes === undefined) globalYearBytes = 0;
 
-            const totalRate = totalTried > 0 ? (100 - Math.round((totalSuccess / totalTried) * 100)) : 0;
+            const totalRate = totalTried > 0 ? (100 - Math.round((totalFailed / totalTried) * 100)) : 0;
             const yearTried = Helpers.sumArticlesOverDays(tried, 365);
-            const yearSuccess = Helpers.sumArticlesOverDays(success, 365);
-            const yearRate = yearTried > 0 ? (100 - Math.round((yearSuccess / yearTried) * 100)) : 0;
+            const yearFailed = Helpers.sumArticlesOverDays(failed, 365);
+            const yearRate = yearTried > 0 ? (100 - Math.round((yearFailed / yearTried) * 100)) : 0;
             const monthTried = Helpers.sumArticlesOverDays(tried, 30);
-            const monthSuccess = Helpers.sumArticlesOverDays(success, 30);
-            const monthRate = monthTried > 0 ? (100 - Math.round((monthSuccess / monthTried) * 100)) : 0;
+            const monthFailed = Helpers.sumArticlesOverDays(failed, 30);
+            const monthRate = monthTried > 0 ? (100 - Math.round((monthFailed / monthTried) * 100)) : 0;
             const weekTried = Helpers.sumArticlesOverDays(tried, 7);
-            const weekSuccess = Helpers.sumArticlesOverDays(success, 7);
-            const weekRate = weekTried > 0 ? (100 - Math.round((weekSuccess / weekTried) * 100)) : 0;
+            const weekFailed = Helpers.sumArticlesOverDays(failed, 7);
+            const weekRate = weekTried > 0 ? (100 - Math.round((weekFailed / weekTried) * 100)) : 0;
             const dayTried = Helpers.sumArticlesOverDays(tried, 0);
-            const daySuccess = Helpers.sumArticlesOverDays(success, 0);
-            const dayRate = dayTried > 0 ? (100 - Math.round((daySuccess / dayTried) * 100)) : 0;
+            const dayFailed = Helpers.sumArticlesOverDays(failed, 0);
+            const dayRate = dayTried > 0 ? (100 - Math.round((dayFailed / dayTried) * 100)) : 0;
 
             const lines = [];
             lines.push('∞ » ' + Helpers.formatBytes(server.total) + ((server.total || 0) > 0 ? ' ✓ ' + totalRate + ' %' : ''));
@@ -2301,7 +2548,12 @@
             lines.push('M » ' + Helpers.formatBytes(server.month) + ((server.month || 0) > 0 ? ' ✓ ' + monthRate + ' %' : ''));
             lines.push('W » ' + Helpers.formatBytes(server.week) + ((server.week || 0) > 0 ? ' ✓ ' + weekRate + ' %' : ''));
             lines.push('D » ' + Helpers.formatBytes(server.day) + ((server.day || 0) > 0 ? ' ✓ ' + dayRate + ' %' : ''));
-            return lines.join('\n');
+
+            const statsText = lines.join('\n');
+            if (quotaLines.length) {
+                return quotaLines.join('\n') + '\n---------------------\n' + statsText;
+            }
+            return statsText;
         },
 
         renderDisabledServers() {
@@ -2310,6 +2562,7 @@
 
             const disabledFromConfig = Object.entries(state.serverConfigMap)
                 .filter(([_, cfg]) => cfg.enable === 0)
+                .filter(([displayName,_])=>!Helpers.isServerExcluded(displayName))
                 .map(([displayName, cfg]) => ({
                     servername: displayName,
                     serverpriority: cfg.priority !== undefined ? cfg.priority : '?',
@@ -2354,12 +2607,13 @@
             servers = servers.filter(srv => {
                 const cfg = state.serverConfigMap[srv.servername];
                 if (cfg && cfg.enable === 0) return false;
+                if (Helpers.isServerExcluded(srv.servername)) return false;
                 return true;
             });
 
             const presentNames = new Set(servers.map(s => s.servername));
             Object.entries(state.serverConfigMap).forEach(([displayName, cfg]) => {
-                if (cfg.enable === 1 && !presentNames.has(displayName)) {
+                if (cfg.enable === 1 && !presentNames.has(displayName) &&!Helpers.isServerExcluded(displayName)) {
                     servers.push({
                         servername: displayName,
                         serverbps: '0',
@@ -2742,11 +2996,11 @@
             const input = document.getElementById('sabside-settings-speed-bar-color');
             const preview = document.getElementById('sabside-speed-bar-color-preview');
             if (!input || !preview) return;
-            const grad = Helpers.cleanSpeedBarColor(input.value);
-            preview.style.background = grad;
+            preview.style.background = Helpers.cleanSpeedBarColor(input.value);
         },
 
         showSettings() {
+            document.getElementById('sabside-settings-api-key').value = state.apiKey;
             document.getElementById('sabside-view-main').style.display = 'none';
             document.getElementById('sabside-view-settings').style.display = 'block';
             document.getElementById('sabside-settings-delay').value = state.pollingInterval;
@@ -2764,8 +3018,14 @@
             if (autoGroupCb) autoGroupCb.checked = state.autoGroupServers;
             const serverStatsCb = document.getElementById('sabside-settings-show-server-stats');
             if (serverStatsCb) serverStatsCb.checked = state.showServerStats;
+            const showQuotaCb = document.getElementById('sabside-settings-show-server-quota');
+            if(showQuotaCb) showQuotaCb.checked = state.showServerQuotaInCards;
+            const invertQuotaCb = document.getElementById('sabside-settings-invert-quota');
+            if(invertQuotaCb) invertQuotaCb.checked = state.invertServerQuotaDisplay;
             const colorGradInput = document.getElementById('sabside-settings-speed-bar-color');
             if (colorGradInput) colorGradInput.value = state.speedBarColor || 'linear-gradient(90deg, rgba(115, 115, 115, 0.5) 3%, rgba(54, 163, 56, 1) 7%, rgba(0, 242, 255, 1) 55%, rgba(238, 0, 255, 1) 100%)';
+            const excludedServersInput = document.getElementById('sabside-settings-excluded-servers');
+            if (excludedServersInput) { excludedServersInput.value = state.excludedServerNames; }
             UI.updateSpeedBarColorPreview();
         },
 
@@ -2775,47 +3035,51 @@
         },
 
         saveSettings() {
+            const apiKeyInput = document.getElementById('sabside-settings-api-key');
+            if (apiKeyInput) {
+                const newApiKey = apiKeyInput.value.trim();
+                if (newApiKey !== state.apiKey) {
+                    state.apiKey = newApiKey;
+                    Storage.set('apiKey', newApiKey);
+                }
+            }
             let valPollingInterval = parseInt(document.getElementById('sabside-settings-delay').value, 10);
             if (!isNaN(valPollingInterval)) {
                 state.pollingInterval = Math.max(500, Math.min(30000, valPollingInterval));
                 Storage.set('pollingInterval', state.pollingInterval);
             }
-
             let valStatsPollingInterval = parseInt(document.getElementById('sabside-settings-stats-delay').value, 10);
             if (!isNaN(valStatsPollingInterval)) {
                 state.statsPollingInterval = Math.max(1, Math.min(3600, valStatsPollingInterval));
                 Storage.set('statsPollingInterval', state.statsPollingInterval);
             }
-
             const valHighSpeedMarkerThreshold = document.getElementById('sabside-settings-hs-threshold').value;
             let parsedHighSpeedMarkerThreshold = parseFloat(String(valHighSpeedMarkerThreshold).replace(/[^0-9.]/g, ''));
             if (!isNaN(parsedHighSpeedMarkerThreshold)) {
                 state.highSpeedMarkerThreshold = Math.max(0, Math.min(99999, parsedHighSpeedMarkerThreshold));
                 Storage.set('highSpeedMarkerThreshold', state.highSpeedMarkerThreshold);
             }
-
             let valHighSpeedMarkerDelay = parseInt(document.getElementById('sabside-settings-hs-delay').value, 10);
             if (!isNaN(valHighSpeedMarkerDelay)) {
                 state.highSpeedMarkerDelay = Math.max(-1, Math.min(9999999, valHighSpeedMarkerDelay));
                 Storage.set('highSpeedMarkerDelay', state.highSpeedMarkerDelay);
             }
-
             const valHighSpeedMarkerCharacter = document.getElementById('sabside-settings-hs-character').value;
-            if (valHighSpeedMarkerCharacter !== undefined) { state.highSpeedMarkerCharacter = valHighSpeedMarkerCharacter; Storage.set('highSpeedMarkerCharacter', state.highSpeedMarkerCharacter); }
-
+            if (valHighSpeedMarkerCharacter !== undefined) {
+                state.highSpeedMarkerCharacter = valHighSpeedMarkerCharacter;
+                Storage.set('highSpeedMarkerCharacter', state.highSpeedMarkerCharacter);
+            }
             const valLowSpeedMarkerThreshold = document.getElementById('sabside-settings-ls-threshold').value;
             let parsedLowSpeedMarkerThreshold = parseFloat(String(valLowSpeedMarkerThreshold).replace(/[^0-9.]/g, ''));
             if (!isNaN(parsedLowSpeedMarkerThreshold)) {
                 state.lowSpeedMarkerThreshold = Math.max(0, Math.min(99999, parsedLowSpeedMarkerThreshold));
                 Storage.set('lowSpeedMarkerThreshold', state.lowSpeedMarkerThreshold);
             }
-
             let valLowSpeedMarkerDelay = parseInt(document.getElementById('sabside-settings-ls-delay').value, 10);
             if (!isNaN(valLowSpeedMarkerDelay)) {
                 state.lowSpeedMarkerDelay = Math.max(-1, Math.min(9999999, valLowSpeedMarkerDelay));
                 Storage.set('lowSpeedMarkerDelay', state.lowSpeedMarkerDelay);
             }
-
             const valLowSpeedMarkerCharacter = document.getElementById('sabside-settings-ls-character').value;
             if (valLowSpeedMarkerCharacter !== undefined) { state.lowSpeedMarkerCharacter = valLowSpeedMarkerCharacter; Storage.set('lowSpeedMarkerCharacter', state.lowSpeedMarkerCharacter); }
 
@@ -2831,32 +3095,49 @@
                     Storage.set('ignoreThreshold', state.ignoreThreshold);
                 }
             }
-
             let valPeakCursorFreeze = parseInt(document.getElementById('sabside-settings-peak-freeze').value, 10);
             if (!isNaN(valPeakCursorFreeze)) {
                 state.peakCursorFreeze = Math.max(-1, Math.min(9999999, valPeakCursorFreeze));
                 Storage.set('peakCursorFreeze', state.peakCursorFreeze);
             }
-
             let valStorageAlert = parseInt(document.getElementById('sabside-settings-storage-alert').value, 10);
             if (!isNaN(valStorageAlert)) {
                 state.storageAlertThreshold = Math.max(5, Math.min(100, valStorageAlert));
                 Storage.set('storageAlertThreshold', state.storageAlertThreshold);
             }
-
             const autoGroupCb = document.getElementById('sabside-settings-auto-group');
-            if (autoGroupCb) { state.autoGroupServers = autoGroupCb.checked; Storage.set('autoGroupServers', state.autoGroupServers); }
-
+            if (autoGroupCb) {
+                state.autoGroupServers = autoGroupCb.checked;
+                Storage.set('autoGroupServers', state.autoGroupServers);
+            }
             const serverStatsCb = document.getElementById('sabside-settings-show-server-stats');
-            if (serverStatsCb) { state.showServerStats = serverStatsCb.checked; Storage.set('showServerStats', state.showServerStats); }
+            if (serverStatsCb) {
+                state.showServerStats = serverStatsCb.checked;
+                Storage.set('showServerStats', state.showServerStats);
+            }
+            const showQuotaCb = document.getElementById('sabside-settings-show-server-quota');
+            if (showQuotaCb) {
+                state.showServerQuotaInCards = showQuotaCb.checked;
+                Storage.set('showServerQuotaInCards', state.showServerQuotaInCards);
+            }
+            const invertQuotaCb = document.getElementById('sabside-settings-invert-quota');
+            if (invertQuotaCb) {
+                state.invertServerQuotaDisplay = invertQuotaCb.checked;
+                Storage.set('invertServerQuotaDisplay', state.invertServerQuotaDisplay);
+            }
+
+            const excludedServersInput = document.getElementById('sabside-settings-excluded-servers');
+            if (excludedServersInput) {
+                state.excludedServerNames = excludedServersInput.value;
+                Storage.set('excludedServerNames', state.excludedServerNames);
+            }
 
             Render.render(state.lastData);
             Render.renderDisabledServers();
 
             const colorGradInput = document.getElementById('sabside-settings-speed-bar-color');
             if (colorGradInput) {
-                const grad = Helpers.cleanSpeedBarColor(colorGradInput.value);
-                state.speedBarColor = grad;
+                state.speedBarColor = Helpers.cleanSpeedBarColor(colorGradInput.value);
                 Storage.set('speedBarColor', state.speedBarColor);
             }
             UI.applySpeedBarColor();
@@ -3087,10 +3368,9 @@
             if (state.isConfiguring) return;
             state.isConfiguring = true;
             const wasAlreadyPaused = state.appPaused;
+            const key = await Network.getApiKey();
+            if (!key) throw new Error('API key not available');
             try {
-                const key = await Network.getApiKey();
-                if (!key) throw new Error('API key not available');
-
                 if (!wasAlreadyPaused) {
                     await Network.apiFetchWithAuth('/api?mode=pause');
                     state.appPaused = true;
@@ -3123,8 +3403,8 @@
                         await Network.apiFetchWithAuth('/api?mode=resume');
                         state.appPaused = false;
                         if (!state.isUserPaused && !state.panelHidden) {
-                                PollingManager.startMain();
-                            }
+                            PollingManager.startMain();
+                        }
                         UI.updateFooter(state.lastData);
                     } catch (resumeErr) {
                         console.error('[SAB Monitor] Error resuming SABnzbd after failed config change:', resumeErr);
@@ -3255,7 +3535,7 @@
         },
 
         manageStatsTimer(data) {
-            if (!state.showServerStats) {
+            if(!state.showServerStats && !state.showServerQuotaInCards) {
                 if (Scheduler.isScheduled('stats')) PollingManager.stopStats();
                 return;
             }
@@ -3513,4 +3793,152 @@
         init();
     }
     //#endregion INIT
+
+    // ═════════════════════════════════════════════════════════════════
+    // #region API KEY GATE
+    // ═════════════════════════════════════════════════════════════════
+    const ApiKeyGate = {
+        initialized: false,
+        _observers: [],
+        _listeners: [],
+        _stylesAdded: false,
+
+        ensureStyles() {
+            if (this._stylesAdded) return;
+            this._stylesAdded = true;
+            const style = document.createElement('style');
+            style.id = 'sabside-api-key-gate-style';
+            style.textContent = `
+                #sabside-requirements {
+                    display: none;
+                    padding: 16px;
+                    margin: 8px;
+                    color: #c0c0c0;
+                    font: 12px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                    border-left: 3px solid #f0ad4e;
+                    background: rgba(240, 173, 78, 0.08);
+                }
+                #sabside-requirements p { margin: 0 0 10px 0; }
+                #sabside-requirements ol { margin: 0; padding-left: 20px; }
+                #sabside-requirements li { margin-bottom: 4px; }
+                #sabside-requirements a { color: #4fc3f7; text-decoration: underline; }
+                #sabside-requirements strong { color: #e0e0e0; }
+            `;
+            document.head.appendChild(style);
+        },
+
+        ensureMessage() {
+            const content = document.getElementById('sabside-content');
+            if (!content) return false;
+            if (document.getElementById('sabside-requirements')) return true;
+
+            const div = document.createElement('div');
+            div.id = 'sabside-requirements';
+            div.innerHTML =
+                '<p>SABside needs the SABnzbd API key to work:</p>' +
+                '<ol>' +
+                '<li>Copy it from <strong><a href="/config/general">SABnzbd &gt; Settings</a> &gt; Security &gt; API key</strong>.</li>' +
+                '<li>Then paste it into SABside settings, and Save.</li>' +
+                '</ol>' +
+                '&nbsp;' +
+                '<p>Also, be sure to check out the <a href="https://github.com/BigHeartLikeThat/SABside#-getting-started" target="_blank">README</a> to complete the rest of the configuration according to your setup and needs.' +
+                '<p>Contribute by joining the <a href="https://github.com/BigHeartLikeThat/SABside/discussions" target="_blank">discussions</a>, by reporting <a href="https://github.com/BigHeartLikeThat/SABside/issues" target="_blank">issues</a> or by leaving your <a href="https://greasyfork.org/scripts/587746/feedback" target="_blank">feedback</a>!</p>' +
+                '<p>Thank you for supporting SABside! <span class="heart-pulse-animation">💛</span></p>';
+            content.insertBefore(div, content.firstChild);
+            return true;
+        },
+
+        hasApiKey() {
+            const input = document.getElementById('sabside-settings-api-key');
+            if (input) {
+                const fieldVal = (input.value || '').trim();
+                if (fieldVal) return true;
+            }
+            return !!(state.apiKey && String(state.apiKey).trim());
+        },
+
+        update() {
+            if (!this.ensureMessage()) return;
+            const msg = document.getElementById('sabside-requirements');
+            const main = document.getElementById('sabside-view-main');
+            const settings = document.getElementById('sabside-view-settings');
+            if (!msg || !main || !settings) return;
+
+            const hasKey = this.hasApiKey();
+            const settingsOpen = settings.style.display !== 'none';
+
+            if (hasKey) {
+                msg.style.display = 'none';
+                if (!settingsOpen && main.style.display === 'none') {
+                    main.style.display = '';
+                }
+                return;
+            }
+
+            if (settingsOpen) {
+                msg.style.display = 'none';
+            } else {
+                msg.style.display = 'block';
+                if (main.style.display !== 'none') {
+                    main.style.display = 'none';
+                }
+            }
+        },
+
+        init() {
+            if (this.initialized) return;
+            this.initialized = true;
+
+            this.ensureStyles();
+
+            const settings = document.getElementById('sabside-view-settings');
+            const main = document.getElementById('sabside-view-main');
+
+            if (settings) {
+                const obs = new MutationObserver(() => this.update());
+                obs.observe(settings, { attributes: true, attributeFilter: ['style'] });
+                this._observers.push(obs);
+            }
+            if (main) {
+                const obs = new MutationObserver(() => this.update());
+                obs.observe(main, { attributes: true, attributeFilter: ['style'] });
+                this._observers.push(obs);
+            }
+
+            const input = document.getElementById('sabside-settings-api-key');
+            if (input) {
+                const listener = () => this.update();
+                input.addEventListener('input', listener);
+                this._listeners.push([input, 'input', listener]);
+            }
+
+            const saveBtn = document.getElementById('sabside-btn-save');
+            if (saveBtn) {
+                const listener = () => {
+                    Promise.resolve().then(() => this.update());
+                    setTimeout(() => this.update(), 50);
+                    setTimeout(() => this.update(), 300);
+                };
+                saveBtn.addEventListener('click', listener, true);
+                this._listeners.push([saveBtn, 'click', listener]);
+            }
+
+            this.update();
+        }
+    };
+
+    (function bootstrapApiKeyGate() {
+        if (document.getElementById('sabside-panel')) {
+            ApiKeyGate.init();
+        } else {
+            const obs = new MutationObserver(() => {
+                if (document.getElementById('sabside-panel')) {
+                    obs.disconnect();
+                    ApiKeyGate.init();
+                }
+            });
+            obs.observe(document.body, { childList: true, subtree: true });
+        }
+    })();
+    // #endregion API KEY GATE
 })();
